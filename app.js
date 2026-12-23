@@ -512,50 +512,60 @@
       .join("");
   }
 
-  // Shared FormSubmit AJAX email delivery (with graceful copy/mailto fallback)
+  // Reliable inquiry handler: uses Web3Forms if configured, otherwise instant mailto + clipboard copy
   async function sendFormEmail(payload, fallbackText, submitBtn, feedbackEl, formEl) {
     const origLabel = submitBtn ? submitBtn.textContent : "Submit";
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-    }
-    if (feedbackEl) {
-      feedbackEl.textContent = "Sending your message to Faisal's email...";
-      feedbackEl.classList.remove("is-success");
-    }
-
-    try {
-      const endpoint = config.formEndpoint || `https://formsubmit.co/ajax/${config.email}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      if (feedbackEl) {
-        feedbackEl.textContent = "Message sent! Thank you — Faisal will get back to you soon.";
-        feedbackEl.classList.add("is-success");
-      }
-      if (formEl) formEl.reset();
-    } catch {
-      try {
-        await navigator.clipboard.writeText(fallbackText);
-      } catch {
-        // Clipboard optional
+    if (config.web3formsAccessKey) {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
       }
       if (feedbackEl) {
-        feedbackEl.textContent =
-          "Could not send directly right now (offline or unactivated). Your message is copied — please click Send Mail / Send via Email.";
+        feedbackEl.textContent = "Sending your message to Faisal's email...";
         feedbackEl.classList.remove("is-success");
       }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origLabel;
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: config.web3formsAccessKey,
+            subject: payload._subject || "Portfolio Inquiry",
+            from_name: payload.name || "Portfolio Visitor",
+            ...payload,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+        if (feedbackEl) {
+          feedbackEl.textContent = "Message sent! Thank you — Faisal will get back to you soon.";
+          feedbackEl.classList.add("is-success");
+        }
+        if (formEl) formEl.reset();
+        return;
+      } catch {
+        // Fall through cleanly to mailto + clipboard copy
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
+    }
+
+    // Instant, 100% reliable mailto + clipboard copy (zero third-party server failures)
+    try {
+      await navigator.clipboard.writeText(fallbackText);
+    } catch {
+      // Clipboard optional
+    }
+    const subject = encodeURIComponent(payload._subject || `Portfolio Inquiry — ${config.name || "Faisal Magdum"}`);
+    const body = encodeURIComponent(fallbackText);
+    window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
+    if (feedbackEl) {
+      feedbackEl.textContent =
+        "Email draft opened and your message is copied — just click Send in your email app!";
+      feedbackEl.classList.add("is-success");
     }
   }
 
