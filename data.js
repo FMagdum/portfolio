@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   profilePhoto: "./assets/faisal-photo.jpg",
   linkedinUrl: "https://www.linkedin.com/in/faisal-magdum/",
   email: "faisalmagdum5@gmail.com",
-  web3formsAccessKey: "", // Optional: paste a free key from https://web3forms.com for silent background email delivery
+  web3formsAccessKey: "246a3b57-4b8b-4944-a10c-11230f0b64b8",
   resumeUrl: "", // Optional: "./assets/Faisal-Magdum-Resume.pdf"
 };
 
