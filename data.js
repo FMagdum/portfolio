@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   profilePhoto: "./assets/faisal-photo.jpg",
   linkedinUrl: "https://www.linkedin.com/in/faisal-magdum/",
   email: "faisalmagdum5@gmail.com",
-  formEndpoint: "https://formsubmit.co/ajax/faisalmagdum5@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/e1e004aa3c13719b5845eb2df170daf1",
   resumeUrl: "", // Optional: "./assets/Faisal-Magdum-Resume.pdf"
 };
 
