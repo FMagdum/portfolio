@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Faisal Magdum</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="projects">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-eyebrow">PROJECTS</span>
+          <h1>Professional &amp; personal engineering work.</h1>
+          <p class="hero-lead">
+            Browse projects developed at engineering companies alongside independent personal builds
+            in AI-integrated electronics, kinetic mechanisms, robotics, and 3D-printed products.
+          </p>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Project categories">
+            <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-project-section="all">
+              All Projects (8)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-project-section="industry">
+              Work Projects (4)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-project-section="personal">
+              Personal Projects (4)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 1: Work Projects -->
+      <section class="section" id="industry-projects-section">
+        <div class="container">
+          <div class="simple-section-head">
+            <div>
+              <span class="section-eyebrow">01 / WORK PROJECTS</span>
+              <h2>Company Engineering Projects</h2>
+            </div>
+            <p>
+              Interactive technical schematics and verified engineering specs — click any project
+              for full details, contributions, and outcomes.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter work projects by domain">
+            <button type="button" class="filter-pill is-active" data-domain-filter="all">All (4)</button>
+            <button type="button" class="filter-pill" data-domain-filter="Medical Devices">Medical Devices</button>
+            <button type="button" class="filter-pill" data-domain-filter="Underwater Robotics">Underwater Robotics</button>
+            <button type="button" class="filter-pill" data-domain-filter="Industrial Robotics">Industrial Robotics</button>
+            <button type="button" class="filter-pill" data-domain-filter="Material Handling">Material Handling</button>
+          </div>
+
+          <div class="case-grid" id="industry-projects-container"></div>
+        </div>
+      </section>
+
+      <!-- Group 2: Personal Projects -->
+      <section class="section section-alt" id="personal-projects-section">
+        <div class="container">
+          <div class="simple-section-head">
+            <div>
+              <span class="section-eyebrow">02 / PERSONAL PROJECTS</span>
+              <h2>Personal Builds &amp; Rapid Prototyping</h2>
+            </div>
+            <p>
+              AI-integrated desktop hardware, kinetic mechanisms, tracked robotics, and FDM-printed
+              consumer products built independently.
+            </p>
+          </div>
+
+          <div class="project-grid" id="personal-projects-container"></div>
+
+          <p class="illustration-disclaimer">
+            <span class="mono-label">MEDIA NOTE:</span> All personal project visuals showcase real
+            hardware builds and product photography (including an 8-second looping build GIF for the
+            Kinetic Sand Art Machine).
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script src="./data.js?v=13"></script>
+    <script src="./diagrams.js?v=13"></script>
+    <script src="./app.js?v=13"></script>
+  </body>
+</html>
